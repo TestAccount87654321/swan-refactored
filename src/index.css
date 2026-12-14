@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --bg: #f4f1ec;
+  --surface: #ffffff;
+  --surface-alt: #e9e4d8;
+  --surface-muted: #f0ede6;
+  --text: #1b2735;
+  --dim: #556070;
+  --border: #d5cfc1;
+  /* Filled-control colours (light mode: darker fills, white text) */
+  /* Raw is a dusty rose, finished goods teal (swapped 2026-12-01).
+     The old finished-goods orange was nearly identical to the
+     semi-finished amber at a glance; the raw rose was made dustier
+     (less saturated) on 2026-12-01. */
+  --raw: #a83a54;
+  --raw-on: #ffffff;
+  --semi: #b45309;
+  --semi-on: #ffffff;
+  --finished-goods: #0f766e;
+  --finished-goods-on: #ffffff;
+  --data: #4f7296;
+  --data-on: #ffffff;
+  --job: #1d4ed8;
+  --job-on: #ffffff;
+  --job-bg: #dbeafe;
+  --stock: #7c6a9c;
+  --stock-on: #ffffff;
+  --danger: #b91c1c;
+  --danger-on: #ffffff;
+  --danger-bg: #fef2f2;
+  --ok: #15803d;
+  /* Text colours used on surfaces (light mode: deepened so small text on
+     the pale tile background still passes 4.5:1) */
+  --raw-text: #8e3a50;
+  --semi-text: #92400e;
+  --finished-goods-text: #0d5c55;
+  --data-text: #3f5f7a;
+  --job-text: #1e40af;
+  --stock-text: #5d4e75;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --surface: #1e2126;
+    --surface-alt: #262a30;
+    --surface-muted: #2a2f36;
+    --text: #ece7dd;
+    --dim: #a9aeb6;
+    --border: #3a3f47;
+    /* Dark mode: bright fills, near-black text (never white on bright fills) */
+    /* Same swap as light mode: raw rose, finished goods teal. */
+    --raw: #e0997a;
+    --raw-on: #14161a;
+    --semi: #facc15;
+    --semi-on: #14161a;
+    --finished-goods: #2dd4bf;
+    --finished-goods-on: #14161a;
+    --data: #93b1cf;
+    --data-on: #14161a;
+    --job: #60a5fa;
+    --job-on: #14161a;
+    --job-bg: #1e2a3d;
+    --stock: #a794c4;
+    --stock-on: #14161a;
+    --danger: #f87171;
+    --danger-on: #14161a;
+    --danger-bg: #2e1b1b;
+    --ok: #4ade80;
+    --raw-text: #e5b39c;
+    --semi-text: #fde047;
+    --finished-goods-text: #5eead4;
+    --data-text: #b3cde3;
+    --job-text: #93c5fd;
+    --stock-text: #c9bcd9;
+  }
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 36px minimum control height for comfortable tapping */
+button,
+select,
+input,
+summary {
+  min-height: 2.25rem;
+}
+
+/* Smaller placeholder text for the stock quantity input */
+.placeholder-sm::placeholder {
+  font-size: 0.75rem;
+}
+
+input,
+select,
+textarea {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.375rem 0.625rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--accent, var(--raw));
+  outline-offset: 1px;
+}
+
+input:disabled,
+select:disabled {
+  opacity: 0.55;
+}
+
+/* Print: only the content prints. `.no-print` marks the app chrome
+   and interactive controls to hide; `.print-only` marks headings
+   that exist only on the printed page (for example the job sheet's
+   item name, which on screen lives inside the picker). Colours are
+   forced dark-on-white and backgrounds dropped, so the printout is
+   readable in either theme — browsers omit backgrounds by default,
+   which would leave light text invisible on white paper. The page
+   itself has no margin, so the browser prints no header or footer —
+   no page URL, date or title — and the margin is put back on the
+   body so the content keeps a border from the paper edge. */
+.print-only {
+  display: none;
+}
+
+@page {
+  margin: 0;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block;
+  }
+  body {
+    background: #fff !important;
+    padding: 10mm;
+  }
+  * {
+    background: transparent !important;
+    color: #111 !important;
+    border-color: #bbb !important;
+  }
+}
